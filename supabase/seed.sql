@@ -1,0 +1,19 @@
+-- ============================================================================
+-- Seed file
+-- ============================================================================
+-- The 7 group members are baked into the `person` enum in the migration —
+-- nothing to seed for membership.
+--
+-- Optional: a sample expense to verify the schema works end-to-end.
+-- Uncomment to load it.
+-- ----------------------------------------------------------------------------
+
+-- with new_expense as (
+--     insert into public.expenses (description, amount, currency, category, paid_by, spent_on)
+--     values ('Dinner in Paris', 70.00, 'EUR', 'food', 'Vu', '2026-06-01')
+--     returning id
+-- )
+-- insert into public.expense_splits (expense_id, person, share_amount)
+-- select ne.id, p, 10.00
+-- from new_expense ne,
+--      unnest(enum_range(null::public.person)) as p;
