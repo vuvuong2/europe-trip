@@ -85,14 +85,14 @@ export default function BalancesTable({ balances }: { balances: Balance[] }) {
   };
 
   return (
-    <div className="overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto rounded-lg border border-black/10 dark:border-white/10">
+      <table className="w-full min-w-[520px] text-sm">
         <thead className="bg-black/5 dark:bg-white/5">
           <tr>
-            <th className="px-4 py-2 text-left">Person</th>
-            <th className="px-4 py-2 text-right">Paid</th>
-            <th className="px-4 py-2 text-right">Owed</th>
-            <th className="px-4 py-2 text-right">Balance</th>
+            <th className="px-4 py-2 text-left whitespace-nowrap">Person</th>
+            <th className="px-4 py-2 text-right whitespace-nowrap">Paid</th>
+            <th className="px-4 py-2 text-right whitespace-nowrap">Owed</th>
+            <th className="px-4 py-2 text-right whitespace-nowrap">Balance</th>
           </tr>
         </thead>
         <tbody>
@@ -114,7 +114,7 @@ export default function BalancesTable({ balances }: { balances: Balance[] }) {
                     "focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/60"
                   }
                 >
-                  <td className="px-4 py-2">
+                  <td className="px-4 py-2 whitespace-nowrap">
                     <span
                       aria-hidden="true"
                       className="inline-block w-3 mr-1 opacity-60"
@@ -123,15 +123,15 @@ export default function BalancesTable({ balances }: { balances: Balance[] }) {
                     </span>
                     {b.person}
                   </td>
-                  <td className="px-4 py-2 text-right tabular-nums">
+                  <td className="px-4 py-2 text-right tabular-nums whitespace-nowrap">
                     {formatMoney(Number(b.paid))}
                   </td>
-                  <td className="px-4 py-2 text-right tabular-nums">
+                  <td className="px-4 py-2 text-right tabular-nums whitespace-nowrap">
                     {formatMoney(Number(b.owed))}
                   </td>
                   <td
                     className={
-                      "px-4 py-2 text-right tabular-nums font-medium " +
+                      "px-4 py-2 text-right tabular-nums whitespace-nowrap font-medium " +
                       (balanceNum > 0
                         ? "text-emerald-600"
                         : balanceNum < 0
