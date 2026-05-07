@@ -71,6 +71,19 @@ export type Settlement = {
   amount: number;
 };
 
+/**
+ * One row in the lazy-loaded "what does <Person> owe?" breakdown shown when a
+ * balance row is expanded on the home page.
+ */
+export type PersonExpenseShare = {
+  expense_id: string;
+  description: string;
+  spent_on: string; // ISO date
+  amount: number; // total of the parent expense, in VND
+  share_amount: number; // this person's share, in VND
+  paid_by: Person;
+};
+
 // ----- Database type for the Supabase client generic -----
 
 export type Database = {

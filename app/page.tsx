@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { formatMoney } from "@/lib/format";
+import BalancesTable from "@/components/BalancesTable";
 import type { Balance, Settlement } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -58,46 +59,10 @@ export default async function HomePage() {
 
       <section>
         <h2 className="text-lg font-semibold mb-3">Balances</h2>
-        <div className="overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
-          <table className="w-full text-sm">
-            <thead className="bg-black/5 dark:bg-white/5">
-              <tr>
-                <th className="px-4 py-2 text-left">Person</th>
-                <th className="px-4 py-2 text-right">Paid</th>
-                <th className="px-4 py-2 text-right">Owed</th>
-                <th className="px-4 py-2 text-right">Balance</th>
-              </tr>
-            </thead>
-            <tbody>
-              {balances.map((b) => (
-                <tr
-                  key={b.person}
-                  className="border-t border-black/10 dark:border-white/10"
-                >
-                  <td className="px-4 py-2">{b.person}</td>
-                  <td className="px-4 py-2 text-right tabular-nums">
-                    {formatMoney(Number(b.paid))}
-                  </td>
-                  <td className="px-4 py-2 text-right tabular-nums">
-                    {formatMoney(Number(b.owed))}
-                  </td>
-                  <td
-                    className={
-                      "px-4 py-2 text-right tabular-nums font-medium " +
-                      (Number(b.balance) > 0
-                        ? "text-emerald-600"
-                        : Number(b.balance) < 0
-                          ? "text-rose-600"
-                          : "")
-                    }
-                  >
-                    {formatMoney(Number(b.balance))}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <p className="mb-3 text-xs opacity-60">
+          Tap a row to see that person&apos;s breakdown.
+        </p>
+        <BalancesTable balances={balances} />
       </section>
 
       <section>
